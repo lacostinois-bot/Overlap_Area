@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Area of overlap challenge</title>
+<meta name="claude:search" content="An interactive maths activity on piecewise functions. Students slide a blue rectangle across a yellow triangle, watch the green overlap, then type the equations and domains of the area function and graph them against the actual graph. There are two problems. In the first, a final check marks each row and reveals the equations, and the second, below it, is for handing in by copying the equations. Similar to a GeoGebra applet.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400..600;1,400..600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15181c);--ink:light-dark(#15202b,#eef1f3);--soft:light-dark(#55616d,#a9b3bc);--line:light-dark(#d5dce2,#333b43);--grid:light-dark(#e3eaf0,#262d34);--field:light-dark(#fff,#1d2227);
+--tri:light-dark(#ffcf33,#d9a91a);--rect:light-dark(#3d7bff,#5b90ff);--over:light-dark(#12894a,#35b873);--overtext:light-dark(#0c6b39,#5fd497);--bad:light-dark(#b3261e,#ff9a8f);
+--c0:light-dark(#cf2566,#ff7fab);--c1:light-dark(#2b5fdb,#86adff);--c2:light-dark(#b84c0c,#ffa366);--c3:light-dark(#7237c8,#c09bff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+.band{padding:28px max(4vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4.6vw,46px);line-height:1.05;font-weight:600}h2{font-size:25px;line-height:1.2;font-weight:600}h3{font-size:18px;font-weight:600}h3.h{font-size:25px;line-height:1.2}
+i,.m{font-family:"STIX Two Text",Georgia,serif;font-size:1.1em}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 18px;border:2px solid var(--ink);border-radius:8px;background:none;font-weight:500;cursor:pointer}
+button.go,button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--rect);outline-offset:2px}
+[hidden]{display:none!important}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+svg{display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+svg text{font-family:Lexend,system-ui,sans-serif;font-size:13px;fill:var(--soft)}
+input[type=range]{width:calc(78.125% + 16px);height:44px;margin:0 0 0 calc(3.125% - 8px);accent-color:var(--rect);cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#ffcf33;color:#15202b}header .in{display:grid;gap:8px}header p{max-width:68ch}nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}nav a{display:flex;align-items:center;min-height:44px;padding:8px 20px;border:2px solid #15202b;border-radius:8px;color:#15202b;font-weight:600;text-decoration:none}.pt{background:#15202b;color:#fff;scroll-margin-top:0}.pt h2{font-size:32px}.pt .st{font-size:21px;font-weight:500;color:#ffcf33}
+</style>
+<header class="band"><div class="in">
+<h1>Area of overlap</h1>
+<p>A rectangle slides across a triangle. Write a piecewise function <i>A</i>(<i>x</i>) for the area where they overlap, where <i>x</i> is the position of corner <i>P</i>. The rectangle is 4 units wide and 2 units high.</p>
+<nav aria-label="Problems"><a href="#problem-1">Problem 1: Practice</a><a href="#problem-2">Problem 2: Your task</a></nav>
+</div></header>
+<style>
+.read{font-size:20px;font-weight:500;margin-left:auto;font-variant-numeric:tabular-nums}.read b{font-weight:600;color:var(--overtext)}
+.s1{display:grid;gap:14px}.tog{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}.tog input{width:20px;height:20px;accent-color:var(--over)}
+.hint{background:light-dark(#fff3c9,#3a3114);padding:14px 18px;border-radius:8px;max-width:72ch}
+
+.s2{border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px 40px;align-items:start;margin-top:18px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+input[type=text],input[type=number],select{height:44px;border:1.5px solid var(--soft);border-radius:6px;background:var(--field);padding:0 10px;font-size:17px}
+#n,#n-2{width:84px}.eqs{list-style:none;margin:14px 0 0;padding:0}
+.eqs li{padding:14px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.eq{flex:1 1 190px;display:flex;gap:8px;align-items:center}.eq input{flex:1;width:100%}
+.sw{width:22px;height:5px;border-radius:3px;flex:none}
+.dom{display:flex;gap:6px;align-items:center}.dom input{width:62px;text-align:center;padding:0 4px}.dom select{width:50px;padding:0 4px}
+.msg{flex-basis:100%;font-size:14.5px;margin-top:-4px}.bad{color:var(--bad)}.ok{color:var(--overtext)}
+.help{font-size:14.5px;color:var(--soft)}.act{margin-bottom:8px}
+.tip{display:grid;gap:4px;margin-top:10px}
+
+.fin{background:light-dark(#dff3e6,#16301f)}.fin .in{display:grid;gap:16px}
+.res{display:grid;gap:6px}.res p{max-width:75ch}
+.cases{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:0 26px;width:100%}
+.cases>div{display:grid;grid-template-columns:subgrid;grid-column:1/-1;padding:11px 0;border-top:1px solid light-dark(#a9d6b9,#2f5a3f);align-items:center}
+.cases .m{font-size:21px;white-space:nowrap}.cases .m+.m{font-size:19px}
+@media(max-width:680px){.cases{grid-template-columns:auto minmax(0,1fr);gap:0 18px}.cases .why{grid-column:1/-1;font-size:14.5px}.cases .m{font-size:18px}.cases .m+.m{font-size:17px}}
+
+.hand .in{display:grid;gap:16px}.who{width:min(320px,100%)}
+.rep{margin:0;padding:16px 18px;border:1.5px solid var(--line);border-radius:8px;background:var(--field);font:400 15px/1.6 Lexend,system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;max-width:72ch}
+a.b{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:2px solid var(--ink);border-radius:8px;color:inherit;font-weight:500;text-decoration:none}
+</style>
+<main>
+<div id="root">
+<div class="band pt" id="problem-1"><div class="in"><h2>Problem 1</h2><p class="st">Practice</p></div></div>
+<section class="band"><div class="in s1">
+<div><h3 class="h">Step 1: Explore</h3><p>Press Play, drag the rectangle, or use the slider. Watch how the shape of the green region changes.</p></div>
+<svg id="stage" role="img" aria-label="Triangle with vertices (0,0), (4,4) and (12,0), and a rectangle 4 wide and 2 high sliding along the x-axis"></svg>
+<input type="range" id="slide1" class="sl" min="-7" max="13" step="0.1" aria-label="Position of P">
+<div class="row"><button class="go" id="play">Play</button>
+<button id="hintb" aria-expanded="false" aria-controls="hint">Hint</button>
+<label class="tog"><input type="checkbox" id="area"> Show the area</label>
+<p class="read" id="read"></p></div>
+<p class="hint" id="hint" hidden>You need <strong>6 different equations</strong> while the shapes overlap. To cover every value of <i>x</i>, also include <i>A</i>(<i>x</i>) = 0 before they meet and after they separate, which makes 8 rows in total.</p>
+</div></section>
+
+<section class="band s2"><div class="in">
+<h3 class="h">Step 2: Build your function</h3>
+<div class="two"><div>
+<div class="row"><label for="n">How many equations do you need?</label><input type="number" id="n" min="1" max="12" inputmode="numeric"></div>
+<div class="tip help"><p>Type <span class="m">x^2</span> for <i>x</i>² and <span class="m">/</span> for fractions, for example <span class="m">(x-1)^2/3</span>.</p><p>Leave a domain box blank if there is no limit on that side.</p></div>
+<ol class="eqs" id="eqs"></ol>
+</div><div>
+<div class="row act"><button class="go" id="mine" aria-pressed="false">Graph my equations</button><button id="real" aria-pressed="false">Show actual graph</button>
+<label class="tog"><input type="checkbox" id="sec" checked> Section lines</label></div>
+<svg id="graph" role="img" aria-label="Graph of overlap area against x"></svg>
+<svg id="mini" aria-hidden="true"></svg>
+<input type="range" id="slide2" class="sl" min="-7" max="13" step="0.1" aria-label="Position of P on the graph">
+<p class="read" id="read2" style="text-align:right"></p>
+</div></div></div></section>
+
+<section class="band fin"><div class="in">
+<div><h3 class="h">Final check</h3><p>This marks each of your rows and reveals the equations.</p></div>
+<div class="row"><button class="go" id="check">Final check</button>
+<span class="row" id="sure" hidden><span>This will show the answers. Ready?</span><button class="go" id="yes">Yes, show them</button><button id="no">Keep working</button></span></div>
+<div class="res" id="res" role="status"></div>
+<div id="sol" hidden><h3 style="margin-bottom:10px">The equations</h3><div class="cases" id="cases"></div>
+<p class="help" style="margin-top:12px;color:inherit;max-width:75ch">Equivalent forms are also correct. The area never jumps, so a boundary value can belong to either neighbouring piece.</p></div>
+<div class="row"><button id="over">Start over</button><a class="b" href="#problem-2">Go to Problem 2</a></div>
+</div></section>
+</div>
+<div id="root-2">
+<div class="band pt" id="problem-2"><div class="in"><h2>Problem 2</h2><p class="st">Your task</p><p>Same rectangle, new triangle. Find the new equations and hand them in.</p></div></div>
+<section class="band"><div class="in s1">
+<div><h3 class="h">Step 1: Explore</h3><p>Press Play, drag the rectangle, or use the slider. Watch how the shape of the green region changes.</p></div>
+<svg id="stage-2" role="img" aria-label="Triangle with vertices (1,0), (4,6) and (10,0), and a rectangle 4 wide and 2 high sliding along the x-axis"></svg>
+<input type="range" id="slide1-2" class="sl" min="-7" max="13" step="0.1" aria-label="Position of P">
+<div class="row"><button class="go" id="play-2">Play</button>
+<button id="hintb-2" aria-expanded="false" aria-controls="hint-2">Hint</button>
+<label class="tog"><input type="checkbox" id="area-2"> Show the area</label>
+<p class="read" id="read-2"></p></div>
+<p class="hint" id="hint-2" hidden>You need <strong>7 different equations</strong> while the shapes overlap. To cover every value of <i>x</i>, also include <i>A</i>(<i>x</i>) = 0 before they meet and after they separate, which makes 9 rows in total.</p>
+</div></section>
+
+<section class="band s2"><div class="in">
+<h3 class="h">Step 2: Build your function</h3>
+<div class="two"><div>
+<div class="row"><label for="n-2">How many equations do you need?</label><input type="number" id="n-2" min="1" max="12" inputmode="numeric"></div>
+<div class="tip help"><p>Type <span class="m">x^2</span> for <i>x</i>² and <span class="m">/</span> for fractions, for example <span class="m">(x-1)^2/3</span>.</p><p>Leave a domain box blank if there is no limit on that side.</p></div>
+<ol class="eqs" id="eqs-2"></ol>
+</div><div>
+<div class="row act"><button class="go" id="mine-2" aria-pressed="false">Graph my equations</button><button id="real-2" aria-pressed="false">Show actual graph</button>
+<label class="tog"><input type="checkbox" id="sec-2" checked> Section lines</label></div>
+<svg id="graph-2" role="img" aria-label="Graph of overlap area against x"></svg>
+<svg id="mini-2" aria-hidden="true"></svg>
+<input type="range" id="slide2-2" class="sl" min="-7" max="13" step="0.1" aria-label="Position of P on the graph">
+<p class="read" id="read2-2" style="text-align:right"></p>
+</div></div></div></section>
+
+<section class="band hand"><div class="in">
+<div><h3 class="h">Hand in your work</h3><p>Copy your equations and paste them into your Google Classroom submission.</p></div>
+<div class="row"><label for="who-2">Your name</label><input class="who" type="text" id="who-2" autocomplete="off"></div>
+<pre class="rep" id="rep-2" tabindex="0" aria-label="Your equations"></pre>
+<div class="row"><button class="go" id="copy-2">Copy my equations</button><a class="b" target="_blank" rel="noopener" href="https://classroom.google.com/">Open Google Classroom</a><span id="copied-2" role="status"></span></div>
+<div><button id="over-2">Start over</button></div>
+</div></section>
+</div>
+</main>
+
+<script>
+{
+const INF=Infinity,X0=-7.8,X1=17.8;
+const ONE={sfx:'',key:'overlap-v1',name:'Problem 1',x:-3,tri:[0,4,4,12],kink:[2,8],P:[
+{a:-INF,b:-4,f:x=>0,h:'0',d:'<i>x</i> < −4',w:'The rectangle has not reached the triangle.'},
+{a:-4,b:-2,f:x=>(x+4)**2/2,h:'½(<i>x</i> + 4)²',d:'−4 ≤ <i>x</i> < −2',w:'The overlap is a growing right triangle.'},
+{a:-2,b:0,f:x=>2*x+6,h:'2<i>x</i> + 6',d:'−2 ≤ <i>x</i> < 0',w:'R is now inside the triangle, so the area grows steadily, 2 for each unit.'},
+{a:0,b:2,f:x=>-(x**2)/2+2*x+6,h:'−½<i>x</i>² + 2<i>x</i> + 6',d:'0 ≤ <i>x</i> < 2',w:'P has passed A, so the left edge cuts off part of the area.'},
+{a:2,b:4,f:x=>8,h:'8',d:'2 ≤ <i>x</i> < 4',w:'The whole rectangle is inside the triangle: 4 × 2.'},
+{a:4,b:8,f:x=>-(x**2)/4+2*x+4,h:'−¼<i>x</i>² + 2<i>x</i> + 4',d:'4 ≤ <i>x</i> < 8',w:'R has come out through side BC, so a triangle is missing from the rectangle.'},
+{a:8,b:12,f:x=>(12-x)**2/4,h:'¼(12 − <i>x</i>)²',d:'8 ≤ <i>x</i> < 12',w:'S is out too. The overlap is a shrinking right triangle.'},
+{a:12,b:INF,f:x=>0,h:'0',d:'<i>x</i> ≥ 12',w:'The rectangle has left the triangle.'}]};
+const TWO={sfx:'-2',key:'overlap-2',name:'Problem 2',x:-1,tri:[1,4,6,10],kink:[2,8],P:[
+{a:-INF,b:-3,f:x=>0},{a:-3,b:-2,f:x=>(x+3)**2},{a:-2,b:1,f:x=>2*x+5},{a:1,b:2,f:x=>-(x**2)+4*x+4},{a:2,b:4,f:x=>8},{a:4,b:6,f:x=>-(x**2)/2+4*x},{a:6,b:8,f:x=>18-2*x},{a:8,b:10,f:x=>(10-x)**2/2},{a:10,b:INF,f:x=>0}]};
+function make(C){
+const $=i=>document.getElementById(i+C.sfx),P=C.P,[TA,TB,TH,TC]=C.tri,LO=P[0].b,HI=P.at(-1).a,checks=!!$('check'),hand=!!$('rep');
+const A=x=>P.find(p=>x<=p.b).f(x),top_=t=>t<=TA||t>=TC?0:Math.min(2,(t-TA)*TH/(TB-TA),(TC-t)*TH/(TC-TB));
+const num=v=>String(+v.toFixed(2)).replace('-','−');
+const blank=()=>({e:'',a:'',b:'',lo:'≤',hi:'<'});
+const fresh=()=>({x:C.x,n:0,rows:Array.from({length:12},blank),mine:false,real:false,area:false,sec:true,hint:false,marks:false,sol:false,seen:false,who:''});
+let S=fresh(),playing=false,last=0,raf=0;
+
+/* expression parser */
+function parse(src){
+ let s=src.toLowerCase().replace(/[−–—]/g,'-').replace(/[×·⋅]/g,'*').replace(/÷/g,'/').replace(/,/g,'.').replace(/(\d)½/g,'($1+1/2)').replace(/(\d)¼/g,'($1+1/4)').replace(/½/g,'(1/2)').replace(/¼/g,'(1/4)').replace(/²/g,'^2').replace(/\*\*/g,'^').replace(/^\s*(y|[a-z]\s*\(\s*x\s*\))\s*=/,'').replace(/\[/g,'(').replace(/\]/g,')');
+ const t=s.match(/\d+\.?\d*|\.\d+|[^\s]/g)||[];let i=0;
+ if(!t.length)throw Error('Type an equation.');
+ const isN=c=>c!==undefined&&/^[\d.]/.test(c)&&c!=='.';
+ const atom=()=>{const c=t[i++];
+  if(c===undefined)throw Error('The equation looks unfinished.');
+  if(c==='x')return x=>x;
+  if(isN(c)){const v=parseFloat(c);return()=>v}
+  if(c==='('){const e=sum();if(t[i++]!==')')throw Error('A closing bracket is missing.');return e}
+  throw Error(c===')'?'Check the brackets.':`“${c}” can’t be used here. Use x, numbers, + − * / ^ and brackets.`)};
+ const pow=()=>{const b=atom();if(t[i]==='^'){i++;const e=un();return x=>Math.pow(b(x),e(x))}return b};
+ const un=()=>{if(t[i]==='-'){i++;const e=un();return x=>-e(x)}if(t[i]==='+'){i++;return un()}return pow()};
+ const mul=()=>{let l=un();for(;;){const c=t[i],p=l;let r;
+  if(c==='*'){i++;r=un();l=x=>p(x)*r(x)}
+  else if(c==='/'){i++;r=un();l=x=>p(x)/r(x)}
+  else if(c==='x'||c==='('){r=pow();l=x=>p(x)*r(x)}
+  else if(isN(c))throw Error('For a power, type ^ before the number, as in x^2.');
+  else return l}};
+ const sum=()=>{let l=mul();while(t[i]==='+'||t[i]==='-'){const o=t[i++],p=l,r=mul();l=o==='+'?x=>p(x)+r(x):x=>p(x)-r(x)}return l};
+ const f=sum();if(i<t.length)throw Error(t[i]===')'?'Check the brackets.':`“${t[i]}” can’t be used here. Put the domain in its own boxes.`);
+ return f}
+function bound(s,side){s=s.trim();if(!s||/^[-−+]?\s*(∞|inf(inity)?)$/i.test(s))return side*INF;
+ let f;try{f=parse(s)}catch{throw Error('Use a number in the domain boxes.')}
+ if(/x/i.test(s)||!isFinite(f(0)))throw Error('Use a number in the domain boxes.');return f(0)}
+function read(r){try{const f=parse(r.e),a=bound(r.a,-1),b=bound(r.b,1);
+  if(a>b)throw Error('The left domain value must be smaller than the right one.');
+  if(a===b&&(r.lo==='<'||r.hi==='<'))throw Error('This domain contains no values.');
+  return{f,a,b,lo:r.lo==='≤',hi:r.hi==='≤'}}catch(e){return{err:e.message}}}
+const has=(r,x)=>(r.lo?x>=r.a-1e-9:x>r.a+1e-9)&&(r.hi?x<=r.b+1e-9:x<r.b-1e-9);
+const rows=()=>S.rows.slice(0,S.n);
+const empty=r=>!r.e.trim()&&!r.a.trim()&&!r.b.trim();
+
+/* drawing */
+const ln=(x1,y1,x2,y2,c,w=1,o='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${o}/>`;
+const tx=(x,y,s,o='')=>`<text x="${x}" y="${y}" ${o}>${s}</text>`;
+function frame(svg,ya,yb,uy){const W=svg.clientWidth,u=W/(X1-X0);uy=uy||u;const H=(yb-ya)*uy,X=x=>(x-X0)*u,Y=y=>H-(y-ya)*uy;
+ svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);return{W,H,u,X,Y}}
+function axes(k,ya,yb,sy){const{W,H,u,X,Y}=k;let o='';
+ for(let x=Math.ceil(X0);x<X1;x++)o+=ln(X(x),0,X(x),H,'var(--grid)');
+ for(let y=Math.ceil(ya);y<yb;y++)o+=ln(0,Y(y),W,Y(y),'var(--grid)');
+ o+=ln(0,Y(0),W,Y(0),'var(--ink)',1.5)+ln(X(0),0,X(0),H,'var(--ink)',1.5);
+ const st=u<18?4:2;for(let x=-6+(st===4?2:0);x<X1-.5;x+=st)if(x)o+=tx(X(x),Y(0)+17,num(x),'text-anchor="middle"');
+ for(let y=sy;y<yb-.4;y+=sy)o+=tx(X(0)-7,Y(y)+4.5,y,'text-anchor="end"');return o}
+function shapes(svg,big){const u0=svg.clientWidth/(X1-X0),yb=big?TH+Math.max(1.2,30/u0):TH+.4,ya=big?-Math.max(1.1,24/u0):-.4,k=frame(svg,ya,yb);const{u,X,Y}=k,x=S.x;
+ let o=big?axes(k,ya,yb,2):ln(0,Y(0),k.W,Y(0),'var(--ink)',1.5);
+ o+=`<path d="M${X(TA)} ${Y(0)}L${X(TB)} ${Y(TH)}L${X(TC)} ${Y(0)}Z" fill="var(--tri)" fill-opacity=".88"/>`;
+ o+=`<rect x="${X(x)}" y="${Y(2)}" width="${4*u}" height="${2*u}" fill="var(--rect)" fill-opacity=".42" stroke="var(--rect)" stroke-width="2" style="cursor:grab"/>`;
+ const a=Math.max(x,TA),b=Math.min(x+4,TC);
+ if(b>a){const q=[a,...C.kink.filter(t=>t>a&&t<b),b];
+  o+=`<path d="M${X(a)} ${Y(0)}${q.map(t=>`L${X(t)} ${Y(top_(t))}`).join('')}L${X(b)} ${Y(0)}Z" fill="var(--over)" stroke="var(--over)" stroke-linejoin="round" style="cursor:grab"/>`}
+ o+=`<circle cx="${X(x)}" cy="${Y(0)}" r="6" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/>`;
+ if(big){const I='font-weight="600" style="fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-size:14px"';
+  const full=u>=22;
+  o+=tx(X(TB),Y(TH)-10,full?`B (${TB}, ${TH})`:'B',`text-anchor="middle" ${I}`)+tx(X(TC)+6,Y(0)-8,full?`C (${TC}, 0)`:'C',I)+tx(X(TA)-7,Y(0)-8,full?`A (${TA}, 0)`:'A',`text-anchor="end" ${I}`);
+  o+=tx(X(x)-4,Y(2)-7,'S',`text-anchor="end" ${I}`)+tx(X(x+4)+4,Y(2)-7,'R',I)+tx(X(x+4)+6,Y(0)-8,'Q',I)+tx(X(x)-9,Y(0)-8,'P',`text-anchor="end" ${I}`);
+  o+=tx(X(x+2),Y(2)-7,'4',`text-anchor="middle" ${I}`)+(u>=40?tx(X(x+4)+6,Y(1)+4,'2',I):'')}
+ svg.innerHTML=o}
+function curve(k,f,a,b){a=Math.max(a,X0);b=Math.min(b,X1);let d='',pen='M';if(a>b)return d;for(let i=0;i<=120;i++){const x=a+(b-a)*i/120,y=f(x);
+ if(!isFinite(y)||Math.abs(y)>200){pen='M';continue}d+=pen+k.X(x).toFixed(1)+' '+k.Y(y).toFixed(1);pen='L'}return d}
+function graph(){if(!$('graph').clientWidth)return;const svg=$('graph'),ya=-1.8,yb=10,k=frame(svg,ya,yb,Math.max(24,Math.min(36,svg.clientWidth/17)));const{X,Y,W,H}=k;
+ let o=`<clipPath id="cp${C.sfx}"><rect width="${W}" height="${H}"/></clipPath>`+axes(k,ya,yb,2);
+ o+=tx(X(0)+8,15,'Area','style="fill:var(--ink);font-weight:500"')+tx(W-4,Y(0)-8,'x','text-anchor="end" style="fill:var(--ink);font-family:STIX Two Text,Georgia,serif;font-style:italic;font-size:18px"');
+ if(S.sec){const cut=S.real?P.map(p=>p.a):S.mine?rows().map(read).filter(g=>!g.err).flatMap(g=>[g.a,g.b]):[];
+  for(const x of new Set(cut))if(x>X0&&x<X1)o+=ln(X(x),41,X(x),Y(0),'var(--ink)',1.75,'class="cut" stroke-dasharray="7 5" stroke-opacity=".75"')}
+ o+='<g clip-path="url(#cp${C.sfx})">';
+ if(S.real)o+=`<path d="${P.map(p=>curve(k,p.f,p.a,p.b)).join('')}" fill="none" stroke="var(--over)" stroke-opacity=".42" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`;
+ if(S.mine){let open='',shut='';rows().forEach((r,i)=>{const g=read(r);if(g.err)return;const c=`var(--c${i%4})`;
+   o+=`<path d="${curve(k,g.f,g.a,g.b)}" fill="none" stroke="${c}" stroke-width="3"/>`;
+   [[g.a,g.lo],[g.b,g.hi]].forEach(([x,inc])=>{if(!isFinite(x)||!isFinite(g.f(x)))return;const s=`<circle cx="${X(x)}" cy="${Y(g.f(x))}" r="4.5" stroke="${c}" stroke-width="2" fill="${inc?c:'var(--bg)'}"/>`;inc?shut+=s:open+=s})});o+=open+shut}
+ o+='</g>';
+ o+=ln(X(S.x),Y(0),X(S.x),S.real?Y(A(S.x)):Y(0)+.1,'var(--over)',2,'stroke-dasharray="4 4"')+`<circle cx="${X(S.x)}" cy="${S.real?Y(A(S.x)):Y(0)}" r="6" fill="${S.real?'var(--over)':'var(--ink)'}" stroke="var(--bg)" stroke-width="2"/>`;
+ if(S.real)o+=tx(W-4,16,'Actual graph','text-anchor="end" style="fill:var(--overtext);font-weight:600"');
+ if(S.mine)o+=tx(W-4,S.real?34:16,'Your graph: thin lines','text-anchor="end" style="fill:var(--ink)"');
+ svg.innerHTML=o}
+function move(){if(!$('stage').clientWidth)return;shapes($('stage'),true);shapes($('mini'),false);graph();
+ $('root').querySelectorAll('.sl').forEach(e=>e.value=S.x);
+ const t=`<i>x</i> = ${num(S.x)}`,v=`<b>area = ${num(A(S.x))}</b>`;
+ $('read').innerHTML=t+(S.area?' &nbsp; '+v:'');$('read2').innerHTML=t+(S.area||S.real?' &nbsp; '+v:'')}
+
+/* rows */
+function list(){const ol=$('eqs');
+ if(!S.n){ol.innerHTML='<li class="help">Enter a number above to get your rows.</li>';return}
+ ol.innerHTML=rows().map((r,i)=>{const sel=(k)=>`<select id="${k}${i}${C.sfx}" data-k="${k}" data-i="${i}" aria-label="Row ${i+1} ${k==='lo'?'left':'right'} inequality">${['≤','<'].map(o=>`<option ${r[k]===o?'selected':''}>${o==='<'?'&lt;':o}</option>`).join('')}</select>`;
+ const inp=(k,l,p)=>`<input type="text" id="${k}${i}${C.sfx}" data-k="${k}" data-i="${i}" aria-label="Row ${i+1} ${l}" placeholder="${p}" autocomplete="off" autocapitalize="off" spellcheck="false">`;
+ return`<li><span class="eq"><span class="sw" style="background:var(--c${i%4})"></span><span class="m"><i>A</i>(<i>x</i>)&nbsp;=</span>${inp('e','equation','')}</span><span class="dom">${inp('a','domain from','−∞')}${sel('lo')}<i>x</i>${sel('hi')}${inp('b','domain to','∞')}</span><span class="msg" id="msg${i}${C.sfx}" hidden></span></li>`}).join('');
+ rows().forEach((r,i)=>['e','a','b'].forEach(k=>$(k+i).value=r[k]));msgs()}
+function msgs(){const m=S.marks?grade().m:null;rows().forEach((r,i)=>{const e=$('msg'+i);let t='',ok=false;
+  if(m)({t,ok}=m[i]);else if(S.mine&&!empty(r)){const g=read(r);t=g.err||''}
+  e.hidden=!t;e.textContent=t;e.className='msg '+(ok?'ok':'bad')})}
+function grade(){const R=rows().map(read),pts=[-4.7,-3.1,-.6,1.3,3.7,6.2,9.1,13.4],near=(a,b)=>a===b||Math.abs(a-b)<1e-6;
+ const m=R.map((g,i)=>{if(empty(S.rows[i]))return{t:'This row is empty.'};if(g.err)return{t:g.err};
+  const ks=P.filter(p=>pts.every(x=>Math.abs(p.f(x)-g.f(x))<.01));
+  const inn=ks.find(p=>g.a>=p.a-1e-6&&g.b<=p.b+1e-6);
+  if(inn)return near(inn.a,g.a)&&near(inn.b,g.b)?{ok:true,t:'✓ Correct'}:{ok:true,t:'✓ Correct, but this equation works on a wider domain.'};
+  if(ks.length)return{t:'✗ The equation is right. Check the domain.'};
+  if(P.some(p=>near(p.a,g.a)&&near(p.b,g.b)))return{t:'✗ The domain is right. Check the equation.'};
+  return{t:'✗ Check the equation and the domain.'}});
+ const G=R.filter(g=>!g.err),cut=[...new Set([LO,HI,...P.map(p=>p.a),...G.flatMap(g=>[g.a,g.b])].filter(x=>x>=LO&&x<=HI))].sort((a,b)=>a-b);
+ const gaps=[];let clash=false;
+ for(let i=0;i<cut.length-1;i++){const x=(cut[i]+cut[i+1])/2,c=G.filter(g=>has(g,x));
+  if(!c.length){const l=gaps.at(-1);l&&l[1]===cut[i]?l[1]=cut[i+1]:gaps.push([cut[i],cut[i+1]])}
+  if(c.some(g=>Math.abs(g.f(x)-c[0].f(x))>.01))clash=true}
+ const holes=cut.filter(x=>x>LO&&x<HI&&!G.some(g=>has(g,x))&&!gaps.some(g=>x>=g[0]&&x<=g[1]));
+ return{m,gaps,holes,clash,zeros:[LO-1,HI+1].every(x=>G.some(g=>has(g,x)))}}
+function result(){if(!checks)return;const r=$('res');$('sol').hidden=!S.sol;$('check').textContent=S.sol?'Check again':'Final check';
+ if(!S.marks){r.innerHTML='';return}
+ if(!S.n){r.innerHTML='<p>You have not entered any equations yet, so there is nothing to mark.</p>';return}
+ const g=grade(),k=g.m.filter(m=>m.ok).length,full=!g.gaps.length&&!g.holes.length,win=k===S.n&&full,o=[];
+ o.push(win?'<h3>Your piecewise function is correct.</h3>':`<h3>${k} of ${S.n} ${S.n===1?'row':'rows'} correct</h3>`);
+ if(g.gaps.length)o.push('<p>Not covered by your rows: '+g.gaps.map(q=>`<i>x</i> from ${num(q[0])} to ${num(q[1])}`).join('; ')+'.</p>');
+ if(g.holes.length)o.push('<p>No row includes '+g.holes.map(x=>`<i>x</i> = ${num(x)}`).join(', ')+'. Use ≤ on one side of that boundary.</p>');
+ if(g.clash)o.push('<p>Two of your domains overlap and give different areas, so this is not a function yet.</p>');
+ if(win&&!g.zeros)o.push('<p>To define it for every <i>x</i>, add <i>A</i>(<i>x</i>) = 0 for <i>x</i> < −4 and for <i>x</i> ≥ 12.</p>'.replace(' < ',' &lt; '));
+ r.innerHTML=o.join('')}
+if(checks)$('cases').innerHTML=P.map(p=>`<div><span class="m">${p.h}</span><span class="m">${p.d.replace(/ < /g,' &lt; ')}</span><span class="why">${p.w}</span></div>`).join('');
+
+function buttons(){$('mine').textContent=S.mine?'Hide my graph':'Graph my equations';$('mine').setAttribute('aria-pressed',S.mine);$('mine').className=S.mine?'':'go';
+ $('real').textContent=S.real?'Hide actual graph':'Show actual graph';$('real').setAttribute('aria-pressed',S.real);
+ $('hint').hidden=!S.hint;$('hintb').textContent=S.hint?'Hide hint':'Hint';$('hintb').setAttribute('aria-expanded',S.hint);$('area').checked=S.area;$('sec').checked=S.sec;
+ $('play').textContent=playing?'Pause':'Play'}
+function report(){if(!hand)return;const L=['Area of overlap: '+C.name,'Name: '+(S.who.trim()||'(not entered)'),'Number of equations: '+(S.n||'(not entered)'),''];
+ rows().forEach((r,i)=>{const a=r.a.trim(),b=r.b.trim(),e=r.e.trim();
+  const d=a&&b?`${a} ${r.lo} x ${r.hi} ${b}`:a?`x ${r.lo==='≤'?'≥':'>'} ${a}`:b?`x ${r.hi} ${b}`:'no domain entered';
+  L.push(`${i+1}. A(x) = ${e||'(blank)'}   for   ${d}`)});
+ const t=L.join('\n').trim();$('rep').textContent=t;$('copied').textContent='';}
+const save=()=>{report();try{localStorage.setItem(C.key,JSON.stringify({n:S.n,rows:S.rows,seen:S.seen}))}catch{}};
+function all(){$('n').value=S.n||'';if(checks){$('sure').hidden=true;$('check').hidden=false}if(hand)$('who').value=S.who;list();buttons();result();move();report()}
+
+/* events */
+function tick(t){if(!playing)return;S.x=Math.min(13,S.x+Math.min(.1,(t-last)/1000)*1.6);last=t;if(S.x>=13){playing=false;buttons()}move();if(playing)raf=requestAnimationFrame(tick);else S.x=13}
+const stop=()=>{if(playing){playing=false;cancelAnimationFrame(raf);S.x=Math.round(S.x*10)/10;buttons();move()}};
+$('play').onclick=()=>{if(playing)return stop();if(S.x>=12.9)S.x=-7;playing=true;last=performance.now();buttons();raf=requestAnimationFrame(tick)};
+$('root').querySelectorAll('.sl').forEach(e=>e.oninput=()=>{const v=+e.value;stop();S.x=v;move()});
+['stage','mini'].forEach(id=>{const s=$(id);let off=null;const at=e=>X0+(e.clientX-s.getBoundingClientRect().left)/s.clientWidth*(X1-X0);
+ s.onpointerdown=e=>{const x=at(e);if(x<S.x-.4||x>S.x+4.4)return;stop();off=x-S.x;s.setPointerCapture(e.pointerId)};
+ s.onpointermove=e=>{if(off===null)return;S.x=Math.round(Math.max(-7,Math.min(13,at(e)-off))*10)/10;move()};
+ s.onpointerup=s.onpointercancel=()=>off=null});
+$('hintb').onclick=()=>{S.hint=!S.hint;buttons()};
+$('area').onchange=e=>{S.area=e.target.checked;move()};
+$('sec').onchange=e=>{S.sec=e.target.checked;graph()};
+$('n').oninput=e=>{const v=parseInt(e.target.value);S.n=v>0?Math.min(12,v):0;if(v>12)e.target.value=12;S.marks=false;list();result();graph();save()};
+$('eqs').oninput=e=>{const d=e.target.dataset;if(!d.k)return;S.rows[d.i][d.k]=e.target.value;if(S.marks){S.marks=false;result();msgs()}else if(S.mine&&$('msg'+d.i).textContent)msgs();if(S.mine)graph();save()};
+$('eqs').onchange=()=>msgs();
+$('mine').onclick=()=>{S.mine=!S.mine;buttons();msgs();graph()};
+$('real').onclick=()=>{S.real=!S.real;buttons();move()};
+const doCheck=()=>{S.marks=S.sol=S.seen=true;save();$('sure').hidden=true;$('check').hidden=false;msgs();result()};
+if(checks){$('check').onclick=()=>{if(S.sol)return doCheck();$('sure').hidden=false;$('check').hidden=true;$('yes').focus()};
+$('yes').onclick=()=>{doCheck();$('check').focus()};$('no').onclick=()=>{$('sure').hidden=true;$('check').hidden=false;$('check').focus()}}
+if(hand){$('who').oninput=e=>{S.who=e.target.value;report()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('rep').textContent);$('copied').textContent='Copied. Now paste it into '+'your Classroom submission.'}
+ catch{getSelection().selectAllChildren($('rep'));$('copied').textContent='Your answers are selected. Press Ctrl+C (Cmd+C on a Mac) to copy.'}}}
+$('over').onclick=()=>{stop();S=fresh();save();all();$('root').scrollIntoView()};
+
+function start(d){try{Object.assign(S,d&&d.rows?d:JSON.parse(localStorage.getItem(C.key)||'{}'))}catch{}
+ all();let w=0;const ro=new ResizeObserver(()=>{if(innerWidth!==w||$('stage').clientWidth!==ro.w){w=innerWidth;ro.w=$('stage').clientWidth;move()}});ro.observe($('stage'))}
+return{start,stop,state:()=>S}}
+const both=[make(ONE),make(TWO)];
+document.querySelectorAll('a[href^="#problem"]').forEach(e=>e.onclick=v=>{v.preventDefault();document.getElementById(e.getAttribute('href').slice(1)).scrollIntoView()});
+const go=d=>both.forEach((b,i)=>b.start(d?.s?d.s[i]:i?null:d));
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({s:both.map(b=>b.state())}));
+hot?.ready?hot.ready(go):go(hot?.data);
+}
+</script>
+</body>
+</html>
